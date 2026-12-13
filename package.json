@@ -1,0 +1,25 @@
+{
+  "name": "x402-geologistics-intel",
+  "version": "1.0.0",
+  "description": "Pay-per-call x402 v2 multi-chain USDC & Circle Gateway Gasless Nanopayments API for global geocoding, OSRM road routing & distance matrices, air quality/AQI, marine shipping conditions, river flood & seismic proximity risk, 110+ country public holidays & business-day calendars, country travel briefings, and daylight/elevation weather.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes wrangler@4 dev",
+    "deploy": "npx --yes wrangler@4 deploy",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify-app.mjs"
+  },
+  "dependencies": {
+    "@circle-fin/x402-batching": "^4.0.0",
+    "@x402/core": "^2.34.0",
+    "@x402/evm": "^2.34.0",
+    "@x402/extensions": "^2.34.0",
+    "@x402/hono": "^2.34.0",
+    "hono": "^4.12.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260405.1",
+    "typescript": "^5.8.2"
+  }
+}

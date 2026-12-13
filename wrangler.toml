@@ -1,0 +1,19 @@
+name = "x402-geologistics-intel"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Circle Gateway Gasless Nanopayments (4 mainnets)
+X402_GATEWAY_NETWORKS = "eip155:5042,eip155:137,eip155:10,eip155:43114"
+CIRCLE_GATEWAY_URL = "https://gateway-api.circle.com"
+
+# Standard x402 on-chain USDC settlement (2 mainnets)
+X402_ONCHAIN_NETWORKS = "eip155:8453,eip155:42161"
+X402_FACILITATOR_URL = "https://facilitator.payai.network"
+
+# Recipient EVM wallet across all 6 mainnets (0 KYC)
+PAY_TO_ADDRESS = "0xEb3fd321635A09e9e86269598edffA4e66997bEc"
+
+# Public Worker URL
+SERVICE_PUBLIC_URL = "https://x402-geologistics-intel.xtladf8.workers.dev"
