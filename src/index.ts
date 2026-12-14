@@ -7,6 +7,7 @@ import { bazaarResourceServerExtension } from "@x402/extensions/bazaar";
 import { BatchFacilitatorClient, GatewayEvmScheme } from "@circle-fin/x402-batching/server";
 import type { Network } from "@x402/core/types";
 import { withEdgeCache } from "./cache.ts";
+import { createMcpHandlers } from "./mcp.ts";
 import {
   PAID_ENDPOINT_CATALOG,
   buildAgentCard,
@@ -58,8 +59,8 @@ app.use(
   cors({
     origin: "*",
     allowMethods: ["GET", "POST", "OPTIONS"],
-    allowHeaders: ["Content-Type", "PAYMENT-SIGNATURE", "X-PAYMENT", "Authorization"],
-    exposeHeaders: ["PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE", "X-Cache"],
+    allowHeaders: ["Content-Type", "PAYMENT-SIGNATURE", "X-PAYMENT", "Authorization", "Mcp-Session-Id", "MCP-Protocol-Version"],
+    exposeHeaders: ["PAYMENT-REQUIRED", "PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE", "X-Cache", "Mcp-Session-Id"],
   })
 );
 
@@ -188,6 +189,7 @@ app.get("/", (c) => {
     circleGatewayNanopaymentsNetworks: gatewayNetworks,
     docs: {
       html: `${baseUrl}/docs`,
+      mcp: `${baseUrl}/mcp`,
       openapi: `${baseUrl}/openapi.json`,
       x402Scan: `${baseUrl}/.well-known/x402`,
       manifest: `${baseUrl}/.well-known/x402.json`,
@@ -250,6 +252,19 @@ app.get("/llms.txt", (c) => {
     "Content-Type": "text/plain; charset=utf-8",
   });
 });
+
+const mcpHandlers = createMcpHandlers({
+  serverName: "geologistics-intel-mcp",
+  serverVersion: "1.0.0",
+  serviceTitle: "GeoLogistics & Travel Planning Intelligence x402 API",
+  infoToolName: "geologistics_service_info",
+  catalog: PAID_ENDPOINT_CATALOG,
+  resolveBaseUrl,
+  appFetch: (req, env) => app.fetch(req, env),
+});
+
+app.get("/mcp", mcpHandlers.handleGetInfo);
+app.post("/mcp", mcpHandlers.handlePostRpc);
 
 // ============================================================================
 // Secret-Gated Cloudflare Edge Diagnostic Probe (404 publicly)
